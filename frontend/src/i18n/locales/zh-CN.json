@@ -549,7 +549,8 @@
       "settings": "配置模型、数据源和券商连接。",
       "paperTrading": "使用模拟资金测试每日交易，不向券商发送订单。",
       "projects": "把假设、策略、因子和笔记连同背后的运行结果放在一起。",
-      "researchLab": "检验交易成本、锁定参数的样本外表现、因子定义和已保存的研究证据。"
+      "researchLab": "检验交易成本、锁定参数的样本外表现、因子定义和已保存的研究证据。",
+      "notes": "写下你自己的笔记，与研究放在一起。"
     },
     "instructions": {
       "reports": "先在研究助手中描述策略并完成回测，再到这里打开结果。聊天生成的 PDF 等文档在原对话中下载。",
@@ -562,7 +563,8 @@
       "settings": "初次使用先配置模型。按任务需要添加数据源或券商连接；研究公开行情无需连接券商账户。",
       "paperTrading": "启用后台后，收盘约 30 分钟后按日结算。常规结算不调用模型，异常时才由 Agent 诊断。",
       "projects": "可以新建课题，也可以让研究助手在保存研究时自动创建。打开课题即可添加想法和笔记、比较笔记修订并导出。在对话上方的栏中可以把课题关联到当前对话。",
-      "researchLab": "检验交易成本、锁定参数的样本外表现、因子定义和已保存的研究证据。"
+      "researchLab": "检验交易成本、锁定参数的样本外表现、因子定义和已保存的研究证据。",
+      "notes": "点击“新建笔记”，填写标题后开始写。保存后留在本应用中，删除则永久移除。"
     }
   },
   "layout": {
@@ -595,7 +597,8 @@
     "sessionsLoadFailed": "无法加载会话。",
     "paperTrading": "模拟交易",
     "projects": "研究课题",
-    "researchLab": "研究实验室"
+    "researchLab": "研究实验室",
+    "notes": "笔记"
   },
   "projects": {
     "linkEvidence": "归入课题",
@@ -1011,7 +1014,51 @@
     "diagnosticSdkMissing": "后端服务未安装此券商所需的 SDK。",
     "diagnosticAuthenticationFailed": "认证失败。请检查已配置的凭证。",
     "diagnosticNetworkUnreachable": "无法连接券商服务或本地网关。请检查连接地址和网络后重试。",
-    "diagnosticBrokerError": "券商拒绝了只读验证请求。请重试或检查后端日志。"
+    "diagnosticBrokerError": "券商拒绝了只读验证请求。请重试或检查后端日志。",
+    "killTitle": "实盘交易急停开关",
+    "killHalted": "交易已暂停",
+    "killClear": "允许交易",
+    "killHaltedBody": "所有券商均已暂停：在你解除之前，本应用不会发出任何新订单。",
+    "killClearBody": "一键暂停所有实盘券商。",
+    "killHalt": "暂停全部实盘交易",
+    "killResume": "解除暂停",
+    "killHaltTitle": "暂停全部实盘交易？",
+    "killHaltBody": "所有实盘券商将立即停止下单。",
+    "killResumeTitle": "解除暂停？",
+    "killResumeBody": "持有未过期委托授权的券商可以再次交易。",
+    "killFailed": "无法更改急停开关。",
+    "killReason": "用户请求暂停",
+    "alpacaTitle": "Alpaca 实盘授权",
+    "alpacaSubtitle": "设置 Alpaca 授权可以交易的限额。",
+    "alpacaConnected": "Alpaca 已连接",
+    "alpacaNotConnected": "Alpaca 未连接",
+    "alpacaConnectTitle": "请先连接 Alpaca",
+    "alpacaConnectBody": "在设置中添加 Alpaca API key 和 secret，验证连接后再起草授权。",
+    "alpacaInactiveNote": "实盘交易处于关闭状态。提交授权只是设定限额，启动运行器之前不会交易。",
+    "alpacaMandateActive": "已有授权",
+    "alpacaCurrentMandate": "当前授权交易账户 {{account}}。",
+    "alpacaAccount": "账户",
+    "alpacaNoAccounts": "无法读取 Alpaca 账户",
+    "alpacaAccountsFailed": "无法读取 Alpaca 账户。",
+    "alpacaFunding": "账户资金（USD）",
+    "alpacaMaxOrder": "单笔上限（USD）",
+    "alpacaMaxExposure": "总持仓上限（USD）",
+    "alpacaTradesPerDay": "每日最多交易次数",
+    "alpacaSymbols": "允许的标的",
+    "alpacaOptional": "可选",
+    "alpacaDraft": "起草授权选项",
+    "alpacaDraftFailed": "无法起草授权选项。",
+    "alpacaProfilesTitle": "选择一个方案",
+    "alpacaProfileOrder": "单笔最高 {{amount}}",
+    "alpacaProfileDaily": "每日 {{count}} 次交易",
+    "alpacaCommit": "提交授权",
+    "alpacaCommitTitle": "提交这份 Alpaca 授权？",
+    "alpacaCommitBody": "这将在你选择的限额内授权真实的 Alpaca 订单。",
+    "alpacaConsent": "我明白这将在这些限额内授权真实订单。",
+    "alpacaCommitted": "授权已提交。启动运行器前实盘交易仍保持关闭。",
+    "alpacaCommitFailed": "无法提交授权。",
+    "killHaltConfirm": "立即暂停",
+    "killResumeConfirm": "恢复交易"
   },
   "inbox": {
     "agent": "自主投研",
@@ -4274,5 +4321,24 @@
     "fxPnl": "汇兑损益",
     "verified": "冻结数据重跑一致",
     "mismatch": "重跑出现差异"
+  },
+  "notes": {
+    "badge": "个人笔记",
+    "title": "笔记",
+    "subtitle": "你自己的草稿本。笔记保存在本应用中，不会进入任何智能体对话。",
+    "newNote": "新建笔记",
+    "untitled": "未命名笔记",
+    "titlePlaceholder": "笔记标题",
+    "bodyPlaceholder": "写点什么——论点、你总在违反的规则、待跟进事项。",
+    "save": "保存笔记",
+    "saved": "已保存",
+    "unsaved": "有未保存的更改",
+    "delete": "删除笔记",
+    "deleteTitle": "删除这条笔记？",
+    "deleteBody": "笔记将被永久删除。",
+    "emptyTitle": "还没有笔记",
+    "emptyBody": "新建一条笔记，记录你的想法、规则或待办。",
+    "loadFailed": "无法加载笔记。",
+    "saveFailed": "无法保存笔记。"
   }
 }

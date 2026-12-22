@@ -1358,8 +1358,25 @@ export const api = {
     return request<OptionsChainResponse>(`/options/chain?${q.toString()}`);
   },
 
+  // Personal notes — a file-backed scratchpad the user writes themselves.
+  listNotes: () => request<NoteListResponse>("/notes"),
+  createNote: (body: NoteInput) =>
+    request<NoteResponse>("/notes", { method: "POST", body: JSON.stringify(body) }),
+  updateNote: (noteId: string, body: NoteInput) =>
+    request<NoteResponse>(`/notes/${encodeURIComponent(noteId)}`, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    }),
+  deleteNote: (noteId: string) =>
+    request<NoteDeleteResponse>(`/notes/${encodeURIComponent(noteId)}`, { method: "DELETE" }),
+
   // Connector runtime channel — privileged surface actions (NOT agent tools).
   // commit is the ONLY action that writes a mandate; halt trips the kill switch.
+  proposeMandate: (body: MandateProposalRequest) =>
+    request<MandateProposal>("/mandate/propose", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
   getLiveAccounts: (broker: string) =>
     request<{ status: string; broker: string; account_selection_required: boolean; accounts: BrokerAccountChoice[] }>(
       `/live/accounts?broker=${encodeURIComponent(broker)}`,
@@ -2704,6 +2721,48 @@ export interface LiveAction {
   broker?: string;
   remote_tool?: string;
   error?: string | null;
+}
+
+export interface Note {
+  id: string;
+  title: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface NoteInput {
+  title?: string;
+  body?: string;
+}
+
+export interface NoteListResponse {
+  status: string;
+  notes: Note[];
+}
+
+export interface NoteResponse {
+  status: string;
+  note: Note;
+}
+
+export interface NoteDeleteResponse {
+  status: string;
+  deleted: string;
+}
+
+/** Body of `POST /mandate/propose` — the ceilings the drafted profiles are clamped to. */
+export interface MandateProposalRequest {
+  broker: string;
+  account_funding_usd: number;
+  max_order_notional_usd?: number | null;
+  max_total_exposure_usd?: number | null;
+  max_trades_per_day?: number | null;
+  leverage?: number | null;
+  instruments?: string[];
+  universe?: string[];
+  flatten_on_halt?: boolean;
+  session_id?: string | null;
 }
 
 export interface CommitMandateRequest {

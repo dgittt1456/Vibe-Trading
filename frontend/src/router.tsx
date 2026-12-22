@@ -24,6 +24,7 @@ const Runtime = lazy(() =>
 const Scheduled = lazy(() =>
   import("@/pages/Scheduled").then((m) => ({ default: m.Scheduled })),
 );
+const Notes = lazy(() => import("@/pages/Notes").then((m) => ({ default: m.Notes })));
 const Reports = lazy(() =>
   import("@/pages/Reports").then((m) => ({ default: m.Reports })),
 );
@@ -77,6 +78,7 @@ export const router = createBrowserRouter([
       { path: "/reports", element: wrap(Reports) },
       { path: "/projects", element: wrap(Projects) },
       { path: "/projects/:projectId", element: wrap(Projects) },
+      { path: "/notes", element: wrap(Notes) },
       { path: "/research-lab", element: wrap(ResearchLab) },
       { path: "/paper-trading", element: wrap(PaperTrading) },
       { path: "/portfolio", element: wrap(Portfolio) },

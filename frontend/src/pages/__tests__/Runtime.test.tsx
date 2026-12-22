@@ -1,10 +1,15 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { Runtime } from "../Runtime";
 import type { LiveBrokerStatus, LiveStatus } from "@/lib/api";
 
 const apiMock = vi.hoisted(() => ({
   getLiveStatus: vi.fn(),
   verifyConnector: vi.fn(),
+  haltLive: vi.fn(),
+  resumeLive: vi.fn(),
+  getLiveAccounts: vi.fn(),
+  proposeMandate: vi.fn(),
+  commitMandate: vi.fn(),
 }));
 
 vi.mock("@/lib/api", () => ({
@@ -624,7 +629,8 @@ describe("Runtime page", () => {
     async function renderedOrder(brokers: LiveBrokerStatus[], globalHalted = false): Promise<string[]> {
       apiMock.getLiveStatus.mockResolvedValue(makeStatus({ global_halted: globalHalted, brokers }));
       render(<Runtime />);
-      const headings = await screen.findAllByRole("heading", { level: 2 });
+      const brokerRegion = await screen.findByRole("region", { name: "Brokers" });
+      const headings = within(brokerRegion).getAllByRole("heading", { level: 2 });
       return headings.map((heading) => heading.textContent ?? "");
     }
 

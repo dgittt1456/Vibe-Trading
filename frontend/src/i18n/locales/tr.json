@@ -563,7 +563,8 @@
     "sessionsLoadFailed": "Konuşmalar yüklenemiyor.",
     "paperTrading": "Sanal işlem",
     "projects": "Araştırma projeleri",
-    "researchLab": "Araştırma laboratuvarı"
+    "researchLab": "Araştırma laboratuvarı",
+    "notes": "Notlar"
   },
   "projects": {
     "linkEvidence": "Projeye bağla",
@@ -979,7 +980,51 @@
     "diagnosticSdkMissing": "Bu aracı kurumun gerektirdiği SDK arka uç hizmetinde kurulu değil.",
     "diagnosticAuthenticationFailed": "Kimlik doğrulaması başarısız. Yapılandırılmış kimlik bilgilerini kontrol edin.",
     "diagnosticNetworkUnreachable": "Aracı kurum hizmetine veya yerel ağ geçidine ulaşılamıyor. Bağlantı adresini ve ağ erişimini kontrol edip yeniden deneyin.",
-    "diagnosticBrokerError": "Aracı kurum salt okunur doğrulama isteğini reddetti. Yeniden deneyin veya arka uç günlüklerini kontrol edin."
+    "diagnosticBrokerError": "Aracı kurum salt okunur doğrulama isteğini reddetti. Yeniden deneyin veya arka uç günlüklerini kontrol edin.",
+    "killTitle": "Canlı işlem acil durdurma",
+    "killHalted": "İşlem durduruldu",
+    "killClear": "İşlem serbest",
+    "killHaltedBody": "Tüm aracı kurumlar durduruldu: durdurmayı kaldırana kadar yeni emir çıkmaz.",
+    "killClearBody": "Tek tıkla tüm canlı aracı kurumları durdurur.",
+    "killHalt": "Tüm canlı işlemi durdur",
+    "killResume": "Durdurmayı kaldır",
+    "killHaltTitle": "Tüm canlı işlem durdurulsun mu?",
+    "killHaltBody": "Tüm canlı aracı kurumlar emir göndermeyi hemen bırakır.",
+    "killResumeTitle": "Durdurma kaldırılsın mı?",
+    "killResumeBody": "Yalnızca geçerli yetkisi olan aracı kurumlar yeniden işlem yapabilir.",
+    "killFailed": "Acil durdurma değiştirilemedi.",
+    "killReason": "kullanıcı durdurma istedi",
+    "alpacaTitle": "Alpaca canlı yetkisi",
+    "alpacaSubtitle": "Alpaca yetkisinin işlem yapabileceği limitleri belirleyin.",
+    "alpacaConnected": "Alpaca bağlı",
+    "alpacaNotConnected": "Alpaca bağlı değil",
+    "alpacaConnectTitle": "Önce Alpaca'yı bağlayın",
+    "alpacaConnectBody": "Ayarlar'da Alpaca API anahtarı ve secret ekleyin, bağlantıyı doğrulayın, sonra yetki oluşturun.",
+    "alpacaInactiveNote": "Canlı işlem kapalı. Yetkiyi onaylamak yalnızca limitlerini belirler; bir çalıştırıcı başlatana kadar işlem olmaz.",
+    "alpacaMandateActive": "Yetki kayıtlı",
+    "alpacaCurrentMandate": "Mevcut yetki {{account}} hesabında işlem yapıyor.",
+    "alpacaAccount": "Hesap",
+    "alpacaNoAccounts": "Alpaca hesabı okunamadı",
+    "alpacaAccountsFailed": "Alpaca hesapları okunamadı.",
+    "alpacaFunding": "Hesap fonu (USD)",
+    "alpacaMaxOrder": "Emir başına üst sınır (USD)",
+    "alpacaMaxExposure": "Toplam azami pozisyon (USD)",
+    "alpacaTradesPerDay": "Günlük en fazla işlem",
+    "alpacaSymbols": "İzinli semboller",
+    "alpacaOptional": "İsteğe bağlı",
+    "alpacaDraft": "Yetki seçeneklerini oluştur",
+    "alpacaDraftFailed": "Yetki seçenekleri oluşturulamadı.",
+    "alpacaProfilesTitle": "Bir profil seçin",
+    "alpacaProfileOrder": "Emir başına en fazla {{amount}}",
+    "alpacaProfileDaily": "Günde {{count}} işlem",
+    "alpacaCommit": "Yetkiyi onayla",
+    "alpacaCommitTitle": "Bu Alpaca yetkisi onaylansın mı?",
+    "alpacaCommitBody": "Bu, seçtiğiniz limitler içinde gerçek Alpaca emirlerine izin verir.",
+    "alpacaConsent": "Bunun bu limitler içinde gerçek emirlere izin verdiğini anlıyorum.",
+    "alpacaCommitted": "Yetki onaylandı. Bir çalıştırıcı başlatana kadar canlı işlem kapalı kalır.",
+    "alpacaCommitFailed": "Yetki onaylanamadı.",
+    "killHaltConfirm": "Şimdi durdur",
+    "killResumeConfirm": "İşlemi sürdür"
   },
   "inbox": {
     "agent": "Özerk araştırma",
@@ -3622,7 +3667,8 @@
       "settings": "Modelleri, veri kaynaklarını ve aracı kurum bağlantılarını yapılandırın.",
       "paperTrading": "Günlük işlemleri sanal fonlarla deneyin. Aracı kuruma emir gönderilmez.",
       "projects": "Hipotezleri, stratejileri, faktörleri ve notları arkalarındaki çalıştırmalarla birlikte tutun.",
-      "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın."
+      "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın.",
+      "notes": "Kendi notlarınızı araştırmanızın yanında tutun."
     },
     "instructions": {
       "reports": "Önce araştırma asistanından bir stratejiyi geriye dönük test etmesini isteyin, ardından sonuçları burada açın. PDF ve diğer sohbet belgelerini özgün konuşmadan indirin.",
@@ -3635,7 +3681,8 @@
       "settings": "Başlamak için bir model yapılandırın. Gerektikçe veri kaynakları veya aracı kurum bağlantıları ekleyin; kamuya açık piyasa araştırması için aracı kurum hesabı gerekmez.",
       "paperTrading": "Etkinse günlük mutabakat kapanıştan yaklaşık 30 dakika sonra yapılır. Yapay zekâ yalnızca sorunları inceler.",
       "projects": "Bir proje oluşturun ya da araştırma asistanının araştırmayı kaydederken başlatmasına izin verin. Fikir ve not eklemek, not revizyonlarını karşılaştırıp dışa aktarmak için bir projeyi açın. Sohbetin üstündeki çubuktan bir sohbete proje bağlayın.",
-      "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın."
+      "researchLab": "Maliyetleri, sabitlenmiş örneklem dışı parametreleri, faktör tanımlarını ve kaydedilmiş kanıtları sınayın.",
+      "notes": "Yeni not'a basın, başlık verin ve yazın. Kaydet bu uygulamada tutar; sil düğmesi kalıcı olarak kaldırır."
     }
   },
   "analysis": {
@@ -4274,5 +4321,24 @@
     "fxPnl": "Kur farkı",
     "verified": "Tekrar sonucu aynı",
     "mismatch": "Tekrar sonucu farklı"
+  },
+  "notes": {
+    "badge": "Kişisel notlar",
+    "title": "Notlar",
+    "subtitle": "Kendi not defteriniz. Notlar bu uygulamada saklanır ve hiçbir ajan konuşmasının parçası olmaz.",
+    "newNote": "Yeni not",
+    "untitled": "Başlıksız not",
+    "titlePlaceholder": "Not başlığı",
+    "bodyPlaceholder": "Ne isterseniz yazın — bir tez, sürekli çiğnediğiniz bir kural, bir takip işi.",
+    "save": "Notu kaydet",
+    "saved": "Kaydedildi",
+    "unsaved": "Kaydedilmemiş değişiklikler",
+    "delete": "Notu sil",
+    "deleteTitle": "Bu not silinsin mi?",
+    "deleteBody": "Not kalıcı olarak kaldırılır.",
+    "emptyTitle": "Henüz not yok",
+    "emptyBody": "Fikirlerinizi, kurallarınızı veya takip işlerinizi kaydetmek için bir not oluşturun.",
+    "loadFailed": "Notlar yüklenemedi.",
+    "saveFailed": "Not kaydedilemedi."
   }
 }

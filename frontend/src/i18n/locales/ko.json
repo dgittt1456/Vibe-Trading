@@ -549,7 +549,8 @@
       "settings": "모델, 데이터 소스, 브로커 연결을 설정합니다.",
       "paperTrading": "가상 자금으로 일별 거래를 테스트합니다. 증권사에 주문을 보내지 않습니다.",
       "projects": "가설, 전략, 팩터, 노트를 근거가 되는 실행 결과와 함께 보관합니다.",
-      "researchLab": "거래 비용, 고정 매개변수의 표본 외 성과, 팩터 정의와 저장된 증거를 검증합니다."
+      "researchLab": "거래 비용, 고정 매개변수의 표본 외 성과, 팩터 정의와 저장된 증거를 검증합니다.",
+      "notes": "내 노트를 연구와 함께 보관하세요."
     },
     "instructions": {
       "reports": "먼저 도우미에게 전략 백테스트를 요청한 후 여기에서 결과를 엽니다. 대화에서 생성한 PDF 등은 원래 대화에서 다운로드하세요.",
@@ -562,7 +563,8 @@
       "settings": "먼저 모델을 설정하세요. 필요에 따라 데이터 소스나 브로커 연결을 추가하면 됩니다. 공개 시장 리서치에는 브로커 계좌가 필요하지 않습니다.",
       "paperTrading": "활성화하면 매일 마감 약 30분 후 정산하며 이상 시에만 AI가 진단합니다.",
       "projects": "프로젝트를 만들거나, 리서치 어시스턴트가 연구를 저장할 때 만들도록 두세요. 프로젝트를 열면 아이디어와 노트를 추가하고 노트 수정본을 비교·내보낼 수 있습니다. 대화 위 막대에서 대화에 프로젝트를 연결합니다.",
-      "researchLab": "거래 비용, 고정 매개변수의 표본 외 성과, 팩터 정의와 저장된 증거를 검증합니다."
+      "researchLab": "거래 비용, 고정 매개변수의 표본 외 성과, 팩터 정의와 저장된 증거를 검증합니다.",
+      "notes": "새 노트를 누르고 제목을 붙여 작성하세요. 저장하면 이 앱에 남고, 삭제하면 완전히 사라집니다."
     }
   },
   "layout": {
@@ -595,7 +597,8 @@
     "sessionsLoadFailed": "대화를 불러올 수 없습니다.",
     "paperTrading": "모의 거래",
     "projects": "리서치 프로젝트",
-    "researchLab": "리서치 실험실"
+    "researchLab": "리서치 실험실",
+    "notes": "노트"
   },
   "projects": {
     "linkEvidence": "프로젝트에 연결",
@@ -1011,7 +1014,51 @@
     "diagnosticSdkMissing": "이 브로커에 필요한 SDK가 백엔드 서비스에 설치되어 있지 않습니다.",
     "diagnosticAuthenticationFailed": "인증에 실패했습니다. 설정된 인증 정보를 확인하세요.",
     "diagnosticNetworkUnreachable": "브로커 서비스 또는 로컬 게이트웨이에 연결할 수 없습니다. 연결 주소와 네트워크 연결을 확인한 후 다시 시도하세요.",
-    "diagnosticBrokerError": "브로커가 읽기 전용 검증 요청을 거부했습니다. 다시 시도하거나 백엔드 로그를 확인하세요."
+    "diagnosticBrokerError": "브로커가 읽기 전용 검증 요청을 거부했습니다. 다시 시도하거나 백엔드 로그를 확인하세요.",
+    "killTitle": "실거래 킬 스위치",
+    "killHalted": "거래 중지됨",
+    "killClear": "거래 허용",
+    "killHaltedBody": "모든 브로커가 중지되었습니다. 해제하기 전까지 새 주문이 나가지 않습니다.",
+    "killClearBody": "한 번의 클릭으로 모든 실거래 브로커를 중지합니다.",
+    "killHalt": "모든 실거래 중지",
+    "killResume": "중지 해제",
+    "killHaltTitle": "모든 실거래를 중지할까요?",
+    "killHaltBody": "모든 실거래 브로커가 즉시 주문을 멈춥니다.",
+    "killResumeTitle": "중지를 해제할까요?",
+    "killResumeBody": "유효한 위임이 남은 브로커만 다시 거래할 수 있습니다.",
+    "killFailed": "킬 스위치를 변경하지 못했습니다.",
+    "killReason": "사용자 요청 중지",
+    "alpacaTitle": "Alpaca 실거래 위임",
+    "alpacaSubtitle": "Alpaca 위임이 거래할 수 있는 한도를 설정합니다.",
+    "alpacaConnected": "Alpaca 연결됨",
+    "alpacaNotConnected": "Alpaca 연결 안 됨",
+    "alpacaConnectTitle": "먼저 Alpaca를 연결하세요",
+    "alpacaConnectBody": "설정에서 Alpaca API 키와 시크릿을 추가하고 연결을 확인한 뒤 위임을 작성하세요.",
+    "alpacaInactiveNote": "실거래는 꺼져 있습니다. 위임을 확정해도 한도만 정해지며, 러너를 시작하기 전에는 거래되지 않습니다.",
+    "alpacaMandateActive": "위임 있음",
+    "alpacaCurrentMandate": "현재 위임 거래 계좌: {{account}}.",
+    "alpacaAccount": "계좌",
+    "alpacaNoAccounts": "Alpaca 계좌를 읽을 수 없습니다",
+    "alpacaAccountsFailed": "Alpaca 계좌를 읽지 못했습니다.",
+    "alpacaFunding": "계좌 자금 (USD)",
+    "alpacaMaxOrder": "주문당 한도 (USD)",
+    "alpacaMaxExposure": "총 노출 한도 (USD)",
+    "alpacaTradesPerDay": "일일 최대 거래 횟수",
+    "alpacaSymbols": "허용 종목",
+    "alpacaOptional": "선택",
+    "alpacaDraft": "위임 옵션 작성",
+    "alpacaDraftFailed": "위임 옵션을 작성하지 못했습니다.",
+    "alpacaProfilesTitle": "프로필 선택",
+    "alpacaProfileOrder": "주문당 최대 {{amount}}",
+    "alpacaProfileDaily": "하루 {{count}}회 거래",
+    "alpacaCommit": "위임 확정",
+    "alpacaCommitTitle": "이 Alpaca 위임을 확정할까요?",
+    "alpacaCommitBody": "선택한 한도 안에서 실제 Alpaca 주문이 허용됩니다.",
+    "alpacaConsent": "이 한도 안에서 실제 주문이 허용됨을 이해합니다.",
+    "alpacaCommitted": "위임이 확정되었습니다. 러너를 시작하기 전까지 실거래는 꺼져 있습니다.",
+    "alpacaCommitFailed": "위임을 확정하지 못했습니다.",
+    "killHaltConfirm": "지금 중지",
+    "killResumeConfirm": "거래 재개"
   },
   "inbox": {
     "agent": "자율 리서치",
@@ -4274,5 +4321,24 @@
     "fxPnl": "환차손익",
     "verified": "고정 데이터 재실행 일치",
     "mismatch": "재실행 불일치"
+  },
+  "notes": {
+    "badge": "개인 노트",
+    "title": "노트",
+    "subtitle": "나만의 메모장입니다. 노트는 이 앱에 저장되며 에이전트 대화에는 포함되지 않습니다.",
+    "newNote": "새 노트",
+    "untitled": "제목 없는 노트",
+    "titlePlaceholder": "노트 제목",
+    "bodyPlaceholder": "가설, 자꾸 어기는 규칙, 후속 조치 등 무엇이든 적어 두세요.",
+    "save": "노트 저장",
+    "saved": "저장됨",
+    "unsaved": "저장되지 않은 변경",
+    "delete": "노트 삭제",
+    "deleteTitle": "이 노트를 삭제할까요?",
+    "deleteBody": "노트가 영구적으로 삭제됩니다.",
+    "emptyTitle": "아직 노트가 없습니다",
+    "emptyBody": "노트를 만들어 아이디어, 규칙, 후속 조치를 기록하세요.",
+    "loadFailed": "노트를 불러오지 못했습니다.",
+    "saveFailed": "노트를 저장하지 못했습니다."
   }
 }

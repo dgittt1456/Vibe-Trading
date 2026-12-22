@@ -413,6 +413,18 @@ def _origin_matches_request_host(origin: str, request: Request) -> bool:
     return origin_port == request_port
 
 
+def _is_trusted_browser_origin(origin: str) -> bool:
+    """Return whether *origin* is on the configured CORS allow-list.
+
+    An origin the operator explicitly trusts for credentialed cross-origin
+    requests is trusted to perform state-changing requests too. This is how a
+    deployment served through a reverse proxy (which rewrites ``Host``, so the
+    origin can never match the request URL) keeps its own web UI working.
+    """
+    normalized = origin.rstrip("/")
+    return any(normalized == allowed.rstrip("/") for allowed in _get_cors_origins())
+
+
 def _reject_cross_site_browser_request(request: Request) -> None:
     """Reject unsafe browser requests from untrusted cross-site origins."""
     sec_fetch_site = request.headers.get("sec-fetch-site", "").lower()
@@ -420,7 +432,11 @@ def _reject_cross_site_browser_request(request: Request) -> None:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-site request denied")
 
     origin = request.headers.get("origin")
-    if origin and not (_is_loopback_origin(origin) or _origin_matches_request_host(origin, request)):
+    if origin and not (
+        _is_loopback_origin(origin)
+        or _origin_matches_request_host(origin, request)
+        or _is_trusted_browser_origin(origin)
+    ):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-site request denied")
 
 

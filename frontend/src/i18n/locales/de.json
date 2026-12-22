@@ -555,7 +555,8 @@
       "settings": "Modelle, Datenquellen und Brokerverbindungen konfigurieren.",
       "paperTrading": "Tägliche Trades mit virtuellem Kapital testen. Es werden keine Brokeraufträge gesendet.",
       "projects": "Hypothesen, Strategien, Faktoren und Notizen mit den zugrunde liegenden Läufen bündeln.",
-      "researchLab": "Prüfen Sie Kosten, fixierte Parameter außerhalb der Stichprobe, Faktordefinitionen und gespeicherte Belege."
+      "researchLab": "Prüfen Sie Kosten, fixierte Parameter außerhalb der Stichprobe, Faktordefinitionen und gespeicherte Belege.",
+      "notes": "Eigene Notizen neben der Recherche festhalten."
     },
     "instructions": {
       "reports": "Bitte den Assistenten zuerst um einen Strategie-Backtest und öffne hier die Ergebnisse. Im Chat erstellte PDFs und andere Dokumente lädst du in der ursprünglichen Unterhaltung herunter.",
@@ -568,7 +569,8 @@
       "settings": "Richte zunächst ein Modell ein. Ergänze Datenquellen oder Brokerverbindungen nach Bedarf; für öffentliche Marktrecherche ist kein Brokerkonto nötig.",
       "paperTrading": "Bei Aktivierung erfolgt die tägliche Abrechnung etwa 30 Minuten nach Börsenschluss. KI prüft nur Störungen.",
       "projects": "Lege ein Projekt an oder lass den Forschungsassistenten beim Speichern eines anlegen. Öffne ein Projekt, um Ideen und Notizen hinzuzufügen, Notiz-Revisionen zu vergleichen und zu exportieren. Ordne einem Chat über die Leiste über dem Gespräch ein Projekt zu.",
-      "researchLab": "Prüfen Sie Kosten, fixierte Parameter außerhalb der Stichprobe, Faktordefinitionen und gespeicherte Belege."
+      "researchLab": "Prüfen Sie Kosten, fixierte Parameter außerhalb der Stichprobe, Faktordefinitionen und gespeicherte Belege.",
+      "notes": "Klicke auf Neue Notiz, gib einen Titel ein und schreib los. Speichern behält sie in dieser App, Löschen entfernt sie endgültig."
     }
   },
   "layout": {
@@ -601,7 +603,8 @@
     "sessionsLoadFailed": "Gespräche können nicht geladen werden.",
     "paperTrading": "Simulierter Handel",
     "projects": "Forschungsprojekte",
-    "researchLab": "Forschungslabor"
+    "researchLab": "Forschungslabor",
+    "notes": "Notizen"
   },
   "projects": {
     "linkEvidence": "Mit Projekt verknüpfen",
@@ -1017,7 +1020,51 @@
     "diagnosticSdkMissing": "Das für diesen Broker erforderliche SDK ist im Backend-Dienst nicht installiert.",
     "diagnosticAuthenticationFailed": "Authentifizierung fehlgeschlagen. Prüfen Sie die konfigurierten Anmeldedaten.",
     "diagnosticNetworkUnreachable": "Der Broker-Dienst oder das lokale Gateway ist nicht erreichbar. Prüfen Sie die Verbindungsadresse und den Netzwerkzugriff und versuchen Sie es erneut.",
-    "diagnosticBrokerError": "Der Broker hat die schreibgeschützte Verifizierungsanfrage abgelehnt. Versuchen Sie es erneut oder prüfen Sie die Backend-Logs."
+    "diagnosticBrokerError": "Der Broker hat die schreibgeschützte Verifizierungsanfrage abgelehnt. Versuchen Sie es erneut oder prüfen Sie die Backend-Logs.",
+    "killTitle": "Not-Aus für den Live-Handel",
+    "killHalted": "Handel gestoppt",
+    "killClear": "Handel erlaubt",
+    "killHaltedBody": "Alle Broker sind gestoppt: keine neue Order verlässt die App, bis du den Stopp aufhebst.",
+    "killClearBody": "Ein Klick stoppt alle Live-Broker.",
+    "killHalt": "Gesamten Live-Handel stoppen",
+    "killResume": "Stopp aufheben",
+    "killHaltTitle": "Gesamten Live-Handel stoppen?",
+    "killHaltBody": "Alle Live-Broker senden sofort keine Orders mehr.",
+    "killResumeTitle": "Stopp aufheben?",
+    "killResumeBody": "Nur Broker mit gültigem Mandat dürfen wieder handeln.",
+    "killFailed": "Der Not-Aus konnte nicht geändert werden.",
+    "killReason": "Stopp vom Nutzer angefordert",
+    "alpacaTitle": "Alpaca-Live-Mandat",
+    "alpacaSubtitle": "Lege die Grenzen fest, innerhalb derer ein Alpaca-Mandat handeln darf.",
+    "alpacaConnected": "Alpaca verbunden",
+    "alpacaNotConnected": "Alpaca nicht verbunden",
+    "alpacaConnectTitle": "Zuerst Alpaca verbinden",
+    "alpacaConnectBody": "Trage Alpaca API-Key und Secret in den Einstellungen ein, prüfe die Verbindung und erstelle dann ein Mandat.",
+    "alpacaInactiveNote": "Live-Handel ist aus. Ein Mandat legt nur seine Grenzen fest; gehandelt wird erst, wenn ein Runner startet.",
+    "alpacaMandateActive": "Mandat vorhanden",
+    "alpacaCurrentMandate": "Aktuelles Mandat handelt auf {{account}}.",
+    "alpacaAccount": "Konto",
+    "alpacaNoAccounts": "Kein Alpaca-Konto lesbar",
+    "alpacaAccountsFailed": "Alpaca-Konten konnten nicht gelesen werden.",
+    "alpacaFunding": "Kontoguthaben (USD)",
+    "alpacaMaxOrder": "Max. pro Order (USD)",
+    "alpacaMaxExposure": "Max. Gesamtengagement (USD)",
+    "alpacaTradesPerDay": "Max. Trades pro Tag",
+    "alpacaSymbols": "Erlaubte Symbole",
+    "alpacaOptional": "Optional",
+    "alpacaDraft": "Mandatsoptionen erstellen",
+    "alpacaDraftFailed": "Die Mandatsoptionen konnten nicht erstellt werden.",
+    "alpacaProfilesTitle": "Profil wählen",
+    "alpacaProfileOrder": "Bis zu {{amount}} pro Order",
+    "alpacaProfileDaily": "{{count}} Trades pro Tag",
+    "alpacaCommit": "Mandat bestätigen",
+    "alpacaCommitTitle": "Dieses Alpaca-Mandat bestätigen?",
+    "alpacaCommitBody": "Damit werden echte Alpaca-Orders innerhalb der gewählten Grenzen erlaubt.",
+    "alpacaConsent": "Mir ist klar, dass dies echte Orders innerhalb dieser Grenzen erlaubt.",
+    "alpacaCommitted": "Mandat bestätigt. Live-Handel bleibt aus, bis du einen Runner startest.",
+    "alpacaCommitFailed": "Das Mandat konnte nicht bestätigt werden.",
+    "killHaltConfirm": "Jetzt stoppen",
+    "killResumeConfirm": "Handel fortsetzen"
   },
   "inbox": {
     "agent": "Autonome Analyse",
@@ -4274,5 +4321,24 @@
     "fxPnl": "Währungsergebnis",
     "verified": "Wiederholung identisch",
     "mismatch": "Abweichung bei Wiederholung"
+  },
+  "notes": {
+    "badge": "Persönliche Notizen",
+    "title": "Notizen",
+    "subtitle": "Dein eigener Notizblock. Notizen werden in dieser App gespeichert und sind nie Teil einer Agenten-Konversation.",
+    "newNote": "Neue Notiz",
+    "untitled": "Unbenannte Notiz",
+    "titlePlaceholder": "Titel der Notiz",
+    "bodyPlaceholder": "Schreib was du willst — eine These, eine Regel, die du ständig brichst, ein To-do.",
+    "save": "Notiz speichern",
+    "saved": "Gespeichert",
+    "unsaved": "Ungespeicherte Änderungen",
+    "delete": "Notiz löschen",
+    "deleteTitle": "Diese Notiz löschen?",
+    "deleteBody": "Die Notiz wird dauerhaft entfernt.",
+    "emptyTitle": "Noch keine Notizen",
+    "emptyBody": "Erstelle eine Notiz für Ideen, Regeln oder To-dos.",
+    "loadFailed": "Notizen konnten nicht geladen werden.",
+    "saveFailed": "Die Notiz konnte nicht gespeichert werden."
   }
 }

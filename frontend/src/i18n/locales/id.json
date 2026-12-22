@@ -555,7 +555,8 @@
       "settings": "Atur model, sumber data, dan koneksi broker.",
       "paperTrading": "Uji transaksi harian dengan dana virtual. Tidak ada pesanan yang dikirim ke broker.",
       "projects": "Simpan hipotesis, strategi, faktor, dan catatan bersama run yang mendasarinya.",
-      "researchLab": "Periksa biaya, parameter terkunci di luar sampel, rumus faktor, dan bukti tersimpan."
+      "researchLab": "Periksa biaya, parameter terkunci di luar sampel, rumus faktor, dan bukti tersimpan.",
+      "notes": "Tulis catatan Anda sendiri dan simpan bersama riset."
     },
     "instructions": {
       "reports": "Minta asisten melakukan backtest strategi terlebih dahulu, lalu buka hasilnya di sini. Unduh PDF dan dokumen yang dibuat di chat dari percakapan asal.",
@@ -568,7 +569,8 @@
       "settings": "Atur model untuk memulai. Tambahkan data atau koneksi broker sesuai kebutuhan; riset data pasar publik tidak memerlukan akun broker.",
       "paperTrading": "Jika aktif, penyelesaian harian berjalan sekitar 30 menit setelah penutupan. AI hanya menganalisis masalah.",
       "projects": "Buat proyek, atau biarkan asisten riset membuatnya saat menyimpan riset. Buka proyek untuk menambah ide dan catatan, membandingkan revisi catatan, dan mengekspornya. Tautkan proyek ke obrolan dari bilah di atas percakapan.",
-      "researchLab": "Periksa biaya, parameter terkunci di luar sampel, rumus faktor, dan bukti tersimpan."
+      "researchLab": "Periksa biaya, parameter terkunci di luar sampel, rumus faktor, dan bukti tersimpan.",
+      "notes": "Tekan Catatan baru, beri judul, lalu tulis. Simpan menyimpannya di aplikasi ini; hapus membuangnya permanen."
     }
   },
   "layout": {
@@ -601,7 +603,8 @@
     "sessionsLoadFailed": "Percakapan tidak dapat dimuat.",
     "paperTrading": "Trading simulasi",
     "projects": "Proyek riset",
-    "researchLab": "Laboratorium riset"
+    "researchLab": "Laboratorium riset",
+    "notes": "Catatan"
   },
   "projects": {
     "linkEvidence": "Tautkan ke proyek",
@@ -1017,7 +1020,51 @@
     "diagnosticSdkMissing": "SDK yang diperlukan broker ini belum terinstal di layanan backend.",
     "diagnosticAuthenticationFailed": "Autentikasi gagal. Periksa kredensial yang dikonfigurasi.",
     "diagnosticNetworkUnreachable": "Layanan broker atau gateway lokal tidak dapat dijangkau. Periksa alamat koneksi dan akses jaringan, lalu coba lagi.",
-    "diagnosticBrokerError": "Broker menolak permintaan verifikasi read-only. Coba lagi atau periksa log backend."
+    "diagnosticBrokerError": "Broker menolak permintaan verifikasi read-only. Coba lagi atau periksa log backend.",
+    "killTitle": "Sakelar darurat trading live",
+    "killHalted": "Trading dihentikan",
+    "killClear": "Trading diizinkan",
+    "killHaltedBody": "Semua broker dihentikan: tidak ada order baru yang keluar sampai Anda membuka penghentian.",
+    "killClearBody": "Satu klik menghentikan semua broker live.",
+    "killHalt": "Hentikan semua trading live",
+    "killResume": "Buka penghentian",
+    "killHaltTitle": "Hentikan semua trading live?",
+    "killHaltBody": "Semua broker live langsung berhenti mengirim order.",
+    "killResumeTitle": "Buka penghentian?",
+    "killResumeBody": "Hanya broker dengan mandat yang masih berlaku dapat bertrading lagi.",
+    "killFailed": "Sakelar darurat tidak dapat diubah.",
+    "killReason": "penghentian diminta pengguna",
+    "alpacaTitle": "Mandat live Alpaca",
+    "alpacaSubtitle": "Tetapkan batas yang boleh dipakai mandat Alpaca.",
+    "alpacaConnected": "Alpaca terhubung",
+    "alpacaNotConnected": "Alpaca belum terhubung",
+    "alpacaConnectTitle": "Hubungkan Alpaca dulu",
+    "alpacaConnectBody": "Tambahkan API key dan secret Alpaca di Pengaturan, verifikasi koneksi, lalu susun mandat.",
+    "alpacaInactiveNote": "Trading live mati. Menyimpan mandat hanya menetapkan batasnya; tidak ada trading sampai runner dijalankan.",
+    "alpacaMandateActive": "Mandat tersimpan",
+    "alpacaCurrentMandate": "Mandat saat ini bertrading di {{account}}.",
+    "alpacaAccount": "Akun",
+    "alpacaNoAccounts": "Akun Alpaca tidak dapat dibaca",
+    "alpacaAccountsFailed": "Akun Alpaca tidak dapat dibaca.",
+    "alpacaFunding": "Dana akun (USD)",
+    "alpacaMaxOrder": "Maks per order (USD)",
+    "alpacaMaxExposure": "Eksposur total maks (USD)",
+    "alpacaTradesPerDay": "Maks trade per hari",
+    "alpacaSymbols": "Simbol yang diizinkan",
+    "alpacaOptional": "Opsional",
+    "alpacaDraft": "Susun opsi mandat",
+    "alpacaDraftFailed": "Opsi mandat tidak dapat disusun.",
+    "alpacaProfilesTitle": "Pilih profil",
+    "alpacaProfileOrder": "Hingga {{amount}} per order",
+    "alpacaProfileDaily": "{{count}} trade per hari",
+    "alpacaCommit": "Simpan mandat",
+    "alpacaCommitTitle": "Simpan mandat Alpaca ini?",
+    "alpacaCommitBody": "Ini mengizinkan order Alpaca nyata dalam batas yang dipilih.",
+    "alpacaConsent": "Saya paham ini mengizinkan order nyata dalam batas ini.",
+    "alpacaCommitted": "Mandat tersimpan. Trading live tetap mati sampai runner dijalankan.",
+    "alpacaCommitFailed": "Mandat tidak dapat disimpan.",
+    "killHaltConfirm": "Hentikan sekarang",
+    "killResumeConfirm": "Lanjutkan trading"
   },
   "inbox": {
     "agent": "Riset mandiri",
@@ -4274,5 +4321,24 @@
     "fxPnl": "Selisih kurs",
     "verified": "Hasil ulangan identik",
     "mismatch": "Hasil ulangan berbeda"
+  },
+  "notes": {
+    "badge": "Catatan pribadi",
+    "title": "Catatan",
+    "subtitle": "Buku catatan Anda sendiri. Catatan disimpan di aplikasi ini dan tidak menjadi bagian dari percakapan agen.",
+    "newNote": "Catatan baru",
+    "untitled": "Catatan tanpa judul",
+    "titlePlaceholder": "Judul catatan",
+    "bodyPlaceholder": "Tulis apa saja — tesis, aturan yang sering dilanggar, tindak lanjut.",
+    "save": "Simpan catatan",
+    "saved": "Tersimpan",
+    "unsaved": "Perubahan belum disimpan",
+    "delete": "Hapus catatan",
+    "deleteTitle": "Hapus catatan ini?",
+    "deleteBody": "Catatan dihapus permanen.",
+    "emptyTitle": "Belum ada catatan",
+    "emptyBody": "Buat catatan untuk menyimpan ide, aturan, atau tindak lanjut.",
+    "loadFailed": "Catatan tidak dapat dimuat.",
+    "saveFailed": "Catatan tidak dapat disimpan."
   }
 }

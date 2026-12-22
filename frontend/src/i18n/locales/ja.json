@@ -549,7 +549,8 @@
       "settings": "モデル、データソース、ブローカー接続を設定します。",
       "paperTrading": "仮想資金で日次取引を検証します。証券会社へ注文は送りません。",
       "projects": "仮説・戦略・ファクター・ノートを、その根拠となる実行結果と一緒に保管します。",
-      "researchLab": "取引コスト、固定パラメータによるサンプル外成績、ファクター定義と保存済み証拠を検証します。"
+      "researchLab": "取引コスト、固定パラメータによるサンプル外成績、ファクター定義と保存済み証拠を検証します。",
+      "notes": "自分のノートを研究と一緒に残します。"
     },
     "instructions": {
       "reports": "まずアシスタントに戦略のバックテストを依頼し、ここで結果を開きます。会話で作成した PDF などは元の会話からダウンロードします。",
@@ -562,7 +563,8 @@
       "settings": "まずモデルを設定します。必要に応じてデータソースやブローカー接続を追加します。公開市場のリサーチにはブローカー口座は不要です。",
       "paperTrading": "有効にすると毎日取引終了の約30分後に精算し、異常時のみAIが診断します。",
       "projects": "プロジェクトを作成するか、リサーチアシスタントが保存時に作成するのに任せます。プロジェクトを開くと、アイデアやノートの追加、ノートのリビジョン比較とエクスポートができます。会話の上のバーからチャットにプロジェクトを紐づけられます。",
-      "researchLab": "取引コスト、固定パラメータによるサンプル外成績、ファクター定義と保存済み証拠を検証します。"
+      "researchLab": "取引コスト、固定パラメータによるサンプル外成績、ファクター定義と保存済み証拠を検証します。",
+      "notes": "「新規ノート」を押し、タイトルを付けて書きます。保存するとこのアプリに残り、削除すると完全に消えます。"
     }
   },
   "layout": {
@@ -595,7 +597,8 @@
     "sessionsLoadFailed": "会話を読み込めません。",
     "paperTrading": "模擬取引",
     "projects": "リサーチプロジェクト",
-    "researchLab": "リサーチラボ"
+    "researchLab": "リサーチラボ",
+    "notes": "ノート"
   },
   "projects": {
     "linkEvidence": "プロジェクトに追加",
@@ -1011,7 +1014,51 @@
     "diagnosticSdkMissing": "このブローカーに必要な SDK がバックエンドサービスにインストールされていません。",
     "diagnosticAuthenticationFailed": "認証に失敗しました。設定した認証情報を確認してください。",
     "diagnosticNetworkUnreachable": "ブローカーのサービスまたはローカルゲートウェイに接続できません。接続先アドレスとネットワーク接続を確認して再試行してください。",
-    "diagnosticBrokerError": "ブローカーが読み取り専用の検証リクエストを拒否しました。再試行するか、バックエンドのログを確認してください。"
+    "diagnosticBrokerError": "ブローカーが読み取り専用の検証リクエストを拒否しました。再試行するか、バックエンドのログを確認してください。",
+    "killTitle": "ライブ取引キルスイッチ",
+    "killHalted": "取引停止中",
+    "killClear": "取引可能",
+    "killHaltedBody": "すべてのブローカーが停止中です。解除するまで新しい注文は送信されません。",
+    "killClearBody": "ワンクリックですべてのライブブローカーを停止します。",
+    "killHalt": "ライブ取引をすべて停止",
+    "killResume": "停止を解除",
+    "killHaltTitle": "ライブ取引をすべて停止しますか？",
+    "killHaltBody": "すべてのライブブローカーが即座に発注を停止します。",
+    "killResumeTitle": "停止を解除しますか？",
+    "killResumeBody": "有効な委任が残っているブローカーのみ再び取引できます。",
+    "killFailed": "キルスイッチを変更できませんでした。",
+    "killReason": "ユーザーによる停止",
+    "alpacaTitle": "Alpaca ライブ委任",
+    "alpacaSubtitle": "Alpaca 委任が取引できる上限を設定します。",
+    "alpacaConnected": "Alpaca 接続済み",
+    "alpacaNotConnected": "Alpaca 未接続",
+    "alpacaConnectTitle": "先に Alpaca を接続してください",
+    "alpacaConnectBody": "設定で Alpaca の API キーとシークレットを追加し、接続を確認してから委任を作成してください。",
+    "alpacaInactiveNote": "ライブ取引はオフです。委任を確定しても上限が決まるだけで、ランナーを開始するまで取引されません。",
+    "alpacaMandateActive": "委任あり",
+    "alpacaCurrentMandate": "現在の委任の取引口座: {{account}}。",
+    "alpacaAccount": "口座",
+    "alpacaNoAccounts": "Alpaca 口座を読み取れません",
+    "alpacaAccountsFailed": "Alpaca 口座を読み取れませんでした。",
+    "alpacaFunding": "口座資金 (USD)",
+    "alpacaMaxOrder": "1注文あたり上限 (USD)",
+    "alpacaMaxExposure": "総エクスポージャー上限 (USD)",
+    "alpacaTradesPerDay": "1日の最大取引回数",
+    "alpacaSymbols": "許可する銘柄",
+    "alpacaOptional": "任意",
+    "alpacaDraft": "委任オプションを作成",
+    "alpacaDraftFailed": "委任オプションを作成できませんでした。",
+    "alpacaProfilesTitle": "プランを選択",
+    "alpacaProfileOrder": "1注文あたり最大 {{amount}}",
+    "alpacaProfileDaily": "1日 {{count}} 回の取引",
+    "alpacaCommit": "委任を確定",
+    "alpacaCommitTitle": "この Alpaca 委任を確定しますか？",
+    "alpacaCommitBody": "選択した上限の範囲で実際の Alpaca 注文が許可されます。",
+    "alpacaConsent": "この上限の範囲で実際の注文が許可されることを理解しました。",
+    "alpacaCommitted": "委任を確定しました。ランナーを開始するまでライブ取引はオフです。",
+    "alpacaCommitFailed": "委任を確定できませんでした。",
+    "killHaltConfirm": "今すぐ停止",
+    "killResumeConfirm": "取引を再開"
   },
   "inbox": {
     "agent": "自律調査",
@@ -4274,5 +4321,24 @@
     "fxPnl": "為替損益",
     "verified": "固定データで再現済み",
     "mismatch": "再実行で差異あり"
+  },
+  "notes": {
+    "badge": "個人ノート",
+    "title": "ノート",
+    "subtitle": "自分専用のメモ帳です。ノートはこのアプリに保存され、エージェントとの会話には含まれません。",
+    "newNote": "新規ノート",
+    "untitled": "無題のノート",
+    "titlePlaceholder": "ノートのタイトル",
+    "bodyPlaceholder": "仮説、守れていないルール、フォローアップなど何でも。",
+    "save": "ノートを保存",
+    "saved": "保存済み",
+    "unsaved": "未保存の変更があります",
+    "delete": "ノートを削除",
+    "deleteTitle": "このノートを削除しますか？",
+    "deleteBody": "ノートは完全に削除されます。",
+    "emptyTitle": "ノートはまだありません",
+    "emptyBody": "ノートを作成して、アイデアやルール、フォローアップを記録しましょう。",
+    "loadFailed": "ノートを読み込めませんでした。",
+    "saveFailed": "ノートを保存できませんでした。"
   }
 }

@@ -349,6 +349,62 @@ def test_settings_write_rejects_cross_site_origin(
     assert not env_path.exists()
 
 
+def test_settings_write_trusts_configured_cors_origin(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    """An origin on the CORS allow-list may perform state-changing requests.
+
+    A deployment served through a reverse proxy has its ``Host`` rewritten, so
+    the browser's origin can never equal the request URL; the operator's explicit
+    CORS trust is what keeps that UI's writes working.
+    """
+    from src.api import security
+
+    env_path = tmp_path / ".env"
+    env_path.write_text("", encoding="utf-8")
+    monkeypatch.setattr(api_server, "ENV_PATH", env_path)
+    monkeypatch.setattr(security, "_get_cors_origins", lambda: ["https://app.example.com"])
+
+    response = _local_client().put(
+        "/settings/llm",
+        headers={
+            "Host": "127.0.0.1:8899",
+            "Origin": "https://app.example.com",
+            "Sec-Fetch-Site": "same-origin",
+        },
+        json=_llm_settings_payload("https://api.openai.com/v1"),
+    )
+
+    assert response.status_code == 200
+
+
+def test_trusted_origin_still_fails_the_cross_site_fetch_site_check(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
+    """Trusting an origin for CORS never bypasses an explicit cross-site signal."""
+    from src.api import security
+
+    env_path = tmp_path / ".env"
+    monkeypatch.setattr(api_server, "ENV_PATH", env_path)
+    monkeypatch.setattr(security, "_get_cors_origins", lambda: ["https://app.example.com"])
+
+    response = _local_client().put(
+        "/settings/llm",
+        headers={
+            "Host": "127.0.0.1:8899",
+            "Origin": "https://app.example.com",
+            "Sec-Fetch-Site": "cross-site",
+        },
+        json=_llm_settings_payload("https://attacker.example/openai-compatible/v1"),
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Cross-site request denied"
+    assert not env_path.exists()
+
+
 def test_settings_write_same_origin_browser_passes_cross_site_guard(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path,

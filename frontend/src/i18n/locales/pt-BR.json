@@ -555,7 +555,8 @@
       "settings": "Configure modelos, fontes de dados e conexões de corretoras.",
       "paperTrading": "Teste operações diárias com recursos fictícios. Nenhuma ordem é enviada à corretora.",
       "projects": "Mantenha hipóteses, estratégias, fatores e notas junto com as execuções que as sustentam.",
-      "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas."
+      "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas.",
+      "notes": "Escreva suas próprias notas e mantenha-as junto à pesquisa."
     },
     "instructions": {
       "reports": "Primeiro peça ao assistente um backtest de uma estratégia e abra os resultados aqui. Baixe PDFs e documentos gerados no chat na conversa original.",
@@ -568,7 +569,8 @@
       "settings": "Configure um modelo para começar. Adicione dados ou conexões de corretoras conforme necessário; pesquisas com dados públicos de mercado não exigem conta em corretora.",
       "paperTrading": "Quando ativada, a liquidação diária ocorre cerca de 30 minutos após o fechamento. A IA só analisa falhas.",
       "projects": "Crie um projeto ou deixe o assistente de pesquisa iniciar um ao salvar uma pesquisa. Abra um projeto para adicionar ideias e notas, comparar revisões de notas e exportá-las. Vincule um projeto a um chat pela barra acima da conversa.",
-      "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas."
+      "researchLab": "Verifique custos, parâmetros fixados fora da amostra, fórmulas de fatores e evidências salvas.",
+      "notes": "Clique em Nova nota, dê um título e escreva. Salvar mantém a nota neste app; excluir remove de vez."
     }
   },
   "layout": {
@@ -601,7 +603,8 @@
     "sessionsLoadFailed": "Não foi possível carregar as conversas.",
     "paperTrading": "Negociação simulada",
     "projects": "Projetos de pesquisa",
-    "researchLab": "Laboratório de pesquisa"
+    "researchLab": "Laboratório de pesquisa",
+    "notes": "Notas"
   },
   "projects": {
     "linkEvidence": "Vincular ao projeto",
@@ -1017,7 +1020,51 @@
     "diagnosticSdkMissing": "O SDK necessário para esta corretora não está instalado no serviço de backend.",
     "diagnosticAuthenticationFailed": "Falha na autenticação. Verifique as credenciais configuradas.",
     "diagnosticNetworkUnreachable": "O serviço da corretora ou o gateway local está inacessível. Verifique o endereço de conexão e o acesso à rede e tente novamente.",
-    "diagnosticBrokerError": "A corretora recusou a solicitação de verificação somente leitura. Tente novamente ou verifique os logs do backend."
+    "diagnosticBrokerError": "A corretora recusou a solicitação de verificação somente leitura. Tente novamente ou verifique os logs do backend.",
+    "killTitle": "Botão de emergência do trading ao vivo",
+    "killHalted": "Trading parado",
+    "killClear": "Trading liberado",
+    "killHaltedBody": "Todos os brokers estão parados: nenhuma ordem nova sai deste app até você liberar a parada.",
+    "killClearBody": "Um clique para todos os brokers ao vivo.",
+    "killHalt": "Parar todo o trading ao vivo",
+    "killResume": "Liberar a parada",
+    "killHaltTitle": "Parar todo o trading ao vivo?",
+    "killHaltBody": "Todos os brokers ao vivo param de enviar ordens imediatamente.",
+    "killResumeTitle": "Liberar a parada?",
+    "killResumeBody": "Só podem operar brokers com mandato válido.",
+    "killFailed": "Não foi possível alterar o botão de emergência.",
+    "killReason": "parada solicitada pelo usuário",
+    "alpacaTitle": "Mandato ao vivo da Alpaca",
+    "alpacaSubtitle": "Defina os limites dentro dos quais um mandato da Alpaca pode operar.",
+    "alpacaConnected": "Alpaca conectada",
+    "alpacaNotConnected": "Alpaca não conectada",
+    "alpacaConnectTitle": "Conecte a Alpaca primeiro",
+    "alpacaConnectBody": "Adicione a API key e o secret da Alpaca em Configurações, verifique a conexão e depois redija um mandato.",
+    "alpacaInactiveNote": "O trading ao vivo está desligado. Confirmar um mandato define os limites, mas nada opera até você iniciar um runner.",
+    "alpacaMandateActive": "Mandato registrado",
+    "alpacaCurrentMandate": "O mandato atual opera em {{account}}.",
+    "alpacaAccount": "Conta",
+    "alpacaNoAccounts": "Nenhuma conta da Alpaca pôde ser lida",
+    "alpacaAccountsFailed": "Não foi possível ler as contas da Alpaca.",
+    "alpacaFunding": "Saldo da conta (USD)",
+    "alpacaMaxOrder": "Máximo por ordem (USD)",
+    "alpacaMaxExposure": "Exposição total máxima (USD)",
+    "alpacaTradesPerDay": "Máximo de trades por dia",
+    "alpacaSymbols": "Símbolos permitidos",
+    "alpacaOptional": "Opcional",
+    "alpacaDraft": "Redigir opções de mandato",
+    "alpacaDraftFailed": "Não foi possível redigir as opções.",
+    "alpacaProfilesTitle": "Escolha um perfil",
+    "alpacaProfileOrder": "Até {{amount}} por ordem",
+    "alpacaProfileDaily": "{{count}} trades por dia",
+    "alpacaCommit": "Confirmar mandato",
+    "alpacaCommitTitle": "Confirmar este mandato da Alpaca?",
+    "alpacaCommitBody": "Isso autoriza ordens reais na Alpaca dentro dos limites escolhidos.",
+    "alpacaConsent": "Entendo que isso autoriza ordens reais dentro destes limites.",
+    "alpacaCommitted": "Mandato confirmado. O trading ao vivo continua desligado até você iniciar um runner.",
+    "alpacaCommitFailed": "Não foi possível confirmar o mandato.",
+    "killHaltConfirm": "Parar agora",
+    "killResumeConfirm": "Retomar trading"
   },
   "inbox": {
     "agent": "Pesquisa autônoma",
@@ -4274,5 +4321,24 @@
     "fxPnl": "Resultado cambial",
     "verified": "Reexecução idêntica",
     "mismatch": "Diferenças na reexecução"
+  },
+  "notes": {
+    "badge": "Notas pessoais",
+    "title": "Notas",
+    "subtitle": "Seu próprio bloco de notas. As notas ficam neste app e não fazem parte de nenhuma conversa com o agente.",
+    "newNote": "Nova nota",
+    "untitled": "Nota sem título",
+    "titlePlaceholder": "Título da nota",
+    "bodyPlaceholder": "Escreva o que quiser — uma tese, uma regra que você sempre quebra, um acompanhamento.",
+    "save": "Salvar nota",
+    "saved": "Salvo",
+    "unsaved": "Alterações não salvas",
+    "delete": "Excluir nota",
+    "deleteTitle": "Excluir esta nota?",
+    "deleteBody": "A nota será removida permanentemente.",
+    "emptyTitle": "Nenhuma nota ainda",
+    "emptyBody": "Crie uma nota para guardar ideias, regras ou pendências.",
+    "loadFailed": "Não foi possível carregar as notas.",
+    "saveFailed": "Não foi possível salvar a nota."
   }
 }

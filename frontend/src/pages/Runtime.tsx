@@ -19,6 +19,8 @@ import {
   WifiOff,
 } from "lucide-react";
 import { api, type LiveBrokerStatus, type LiveMandateLimits, type LiveStatus } from "@/lib/api";
+import { AlpacaMandatePanel } from "@/components/live/AlpacaMandatePanel";
+import { LiveKillSwitch } from "@/components/live/LiveKillSwitch";
 import { cn } from "@/lib/utils";
 import { StatusPill } from "@/components/StatusPill";
 
@@ -138,6 +140,10 @@ export function Runtime() {
 
         {!loading && !error && status ? (
           <>
+            <LiveKillSwitch status={status} onChanged={() => loadStatus("refresh")} />
+
+            <AlpacaMandatePanel status={status} onChanged={() => loadStatus("refresh")} />
+
             <section className="grid gap-3 md:grid-cols-4">
               <SummaryTile
                 label={t("runtime.globalHalt")}
@@ -167,7 +173,7 @@ export function Runtime() {
                 <p className="mt-1 text-sm text-muted-foreground">{t("runtime.noProfilesBody")}</p>
               </section>
             ) : (
-              <section className="grid gap-4">
+              <section aria-label={t("runtime.brokers")} className="grid gap-4">
                 {sortedBrokers.some(({ auth }) => auth.transport === "broker_sdk") && (
                   <p className="text-sm text-muted-foreground">{t("runtime.passiveStatusHint")}</p>
                 )}

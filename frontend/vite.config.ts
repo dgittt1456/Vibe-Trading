@@ -7,6 +7,7 @@ const PROXY_PATHS = [
   "/data",
   "/auth",
   "/sessions",
+  "/notes",
   "/settings/llm",
   "/settings/data-sources",
   "/settings/custom-providers",

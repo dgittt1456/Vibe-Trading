@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import asyncio
 import inspect
+import json
 import math
 import logging
 import time
@@ -65,6 +66,26 @@ class CommitMandateRequest(BaseModel):
     session_id: Optional[str] = None
     account_ref: str = Field("", max_length=128)
     lifetime_days: int = Field(30, strict=True, ge=1, le=365)
+
+
+class MandateProposeRequest(BaseModel):
+    """Surface-originated mandate proposal (Consent §1).
+
+    Drafts the clamped profile menu the user picks from before a commit. It
+    writes a *proposal* only: no trading authority exists until the user commits
+    one through ``POST /mandate/commit``.
+    """
+
+    broker: str = Field(..., min_length=1, max_length=64)
+    account_funding_usd: float = Field(..., gt=0, le=100_000_000, allow_inf_nan=False)
+    max_order_notional_usd: Optional[float] = Field(None, ge=0, le=100_000_000, allow_inf_nan=False)
+    max_total_exposure_usd: Optional[float] = Field(None, ge=0, le=100_000_000, allow_inf_nan=False)
+    max_trades_per_day: Optional[int] = Field(None, strict=True, ge=1, le=100)
+    leverage: Optional[float] = Field(None, ge=0, le=10, allow_inf_nan=False)
+    instruments: List[str] = Field(default_factory=lambda: ["equity"], max_length=6)
+    universe: List[str] = Field(default_factory=lambda: ["AAPL", "MSFT", "NVDA", "GOOGL"], max_length=50)
+    flatten_on_halt: bool = False
+    session_id: Optional[str] = None
 
 
 class LiveHaltRequest(BaseModel):
@@ -1034,6 +1055,54 @@ def register_live_routes(
             {"kind": "mandate_committed", "broker": result["broker"], "mandate_id": result["mandate_id"]},
         )
         return result
+
+    @app.post("/mandate/propose", dependencies=[Depends(require_auth)])
+    async def propose_mandate_endpoint(payload: MandateProposeRequest):
+        """Draft clamped mandate profiles for the user to pick from.
+
+        Writes a proposal only — the user still commits one through
+        ``POST /mandate/commit``, and nothing trades until a runner starts.
+        """
+        from src.tools.propose_mandate_tool import ProposeMandateProfilesTool
+
+        broker = payload.broker.strip().lower()
+        if payload.broker != broker:
+            raise HTTPException(status_code=400, detail="Use the canonical lowercase broker key.")
+        instruments = [item.strip().lower() for item in payload.instruments if item.strip()]
+        if broker == "alpaca" and any(item not in {"equity", "etf"} for item in instruments):
+            raise HTTPException(status_code=400, detail="Alpaca mandates support equity and ETF orders only.")
+        ceilings: Dict[str, Any] = {
+            "account_funding_usd": payload.account_funding_usd,
+            "instruments": instruments or ["equity"],
+            "universe": [symbol.strip().upper() for symbol in payload.universe if symbol.strip()],
+            "flatten_on_halt": payload.flatten_on_halt,
+        }
+        if payload.max_order_notional_usd is not None:
+            ceilings["max_order_notional_usd"] = payload.max_order_notional_usd
+        if payload.max_total_exposure_usd is not None:
+            ceilings["max_total_exposure_usd"] = payload.max_total_exposure_usd
+        if payload.max_trades_per_day is not None:
+            ceilings["max_trades_per_day"] = payload.max_trades_per_day
+        if payload.leverage is not None:
+            ceilings["leverage"] = payload.leverage
+
+        raw = await asyncio.to_thread(
+            ProposeMandateProfilesTool().execute,
+            broker=broker,
+            ceilings=ceilings,
+            session_id=payload.session_id,
+            flatten_on_halt=payload.flatten_on_halt,
+        )
+        try:
+            proposal = json.loads(raw)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="The mandate proposal could not be built.") from exc
+        if isinstance(proposal, dict) and proposal.get("status") == "error":
+            raise HTTPException(
+                status_code=400,
+                detail=str(proposal.get("error") or "The mandate proposal could not be built."),
+            )
+        return proposal
 
     @app.get("/live/accounts", dependencies=[Depends(require_auth)])
     async def list_live_accounts_endpoint(broker: str = Query(..., min_length=1, max_length=64)):
