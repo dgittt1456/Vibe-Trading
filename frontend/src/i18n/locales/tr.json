@@ -2097,6 +2097,8 @@
     "placeholder": "Örn. 000001.SZ üzerinde 2024 yılı için basit hareketli ortalama stratejisini test et",
     "send": "Mesaj gönder",
     "answerPlaceholder": "Yanıt yazın",
+    "questionWaiting": "Ajan yanıtınızı bekliyor",
+    "questionAnswered": "Yanıtlandı",
     "toolResultImageAlt": "Araç sonucu",
     "messageInputLabel": "Aracıya mesaj",
     "inputHint": "Göndermek için Enter · Yeni satır için Shift+Enter",

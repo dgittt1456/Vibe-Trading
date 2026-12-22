@@ -2135,6 +2135,8 @@
     "placeholder": "ej. Probar una estrategia simple de media móvil en 000001.SZ durante 2024",
     "send": "Enviar mensaje",
     "answerPlaceholder": "Escribe una respuesta",
+    "questionWaiting": "El agente espera tu respuesta",
+    "questionAnswered": "Respondido",
     "toolResultImageAlt": "Resultado de la herramienta",
     "messageInputLabel": "Mensaje para el agente",
     "inputHint": "Enter para enviar · Shift+Enter para nueva línea",

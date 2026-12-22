@@ -2135,6 +2135,8 @@
     "placeholder": "مثلاً آزمون یک استراتژی ساده میانگین متحرک روی 000001.SZ در سال ۲۰۲۴",
     "send": "ارسال پیام",
     "answerPlaceholder": "پاسخ را وارد کنید",
+    "questionWaiting": "ایجنت منتظر پاسخ شماست",
+    "questionAnswered": "پاسخ داده شد",
     "toolResultImageAlt": "نتیجه ابزار",
     "messageInputLabel": "پیام به ایجنت",
     "inputHint": "Enter برای ارسال · Shift+Enter برای خط جدید",

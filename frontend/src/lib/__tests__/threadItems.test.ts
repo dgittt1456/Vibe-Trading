@@ -1,5 +1,6 @@
-import { buildTranscript, historyReply, type ThreadView } from "@/lib/threadItems";
+import { buildTranscript, historyReply, questionAnswers, type ThreadView } from "@/lib/threadItems";
 import type { ThreadDisplayItem } from "@/lib/api";
+import type { StoredAgentMessage } from "@/stores/agent";
 
 function item(partial: Partial<ThreadDisplayItem>): ThreadDisplayItem {
   return {
@@ -22,6 +23,39 @@ function interruptedView(): ThreadView {
     ],
   };
 }
+
+describe("questionAnswers", () => {
+  const message = (partial: Partial<StoredAgentMessage>): StoredAgentMessage => ({
+    id: "",
+    type: "user",
+    content: "",
+    timestamp: 0,
+    ...partial,
+  });
+  const question = (questionId: string) => message({
+    type: "question",
+    question: { question_id: questionId, prompt: "Which period?", options: ["Day", "Week"] },
+  });
+
+  it("pairs each question with the user message that answered it", () => {
+    const answers = questionAnswers([
+      question("q1"),
+      message({ content: "Week" }),
+      message({ type: "assistant", content: "Weekly report." }),
+      question("q2"),
+    ]);
+    expect(answers.get("q1")).toBe("Week");
+    expect(answers.has("q2")).toBe(false);
+  });
+
+  it("does not treat an earlier user message as an answer", () => {
+    const answers = questionAnswers([
+      message({ content: "Ask me a question" }),
+      question("q1"),
+    ]);
+    expect(answers.size).toBe(0);
+  });
+});
 
 describe("buildTranscript", () => {
   it("shows the recovered reply text for an interrupted turn", () => {

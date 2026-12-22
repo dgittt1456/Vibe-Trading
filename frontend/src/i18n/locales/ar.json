@@ -2129,6 +2129,8 @@
     "placeholder": "مثال: اختبر استراتيجية بسيطة للمتوسط المتحرك على 000001.SZ خلال عام 2024",
     "send": "إرسال",
     "answerPlaceholder": "اكتب إجابة",
+    "questionWaiting": "الوكيل ينتظر إجابتك",
+    "questionAnswered": "تمت الإجابة",
     "toolResultImageAlt": "نتيجة الأداة",
     "messageInputLabel": "رسالة إلى الوكيل",
     "inputHint": "Enter للإرسال · Shift+Enter لسطر جديد",

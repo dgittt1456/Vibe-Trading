@@ -2135,6 +2135,8 @@
     "placeholder": "z. B. Testen Sie eine einfache Moving-Average-Strategie auf 000001.SZ über 2024",
     "send": "Nachricht senden",
     "answerPlaceholder": "Antwort eingeben",
+    "questionWaiting": "Der Agent wartet auf deine Antwort",
+    "questionAnswered": "Beantwortet",
     "toolResultImageAlt": "Werkzeugergebnis",
     "messageInputLabel": "Nachricht an den Agenten",
     "inputHint": "Eingabe zum Senden · Umschalt+Eingabe für eine neue Zeile",

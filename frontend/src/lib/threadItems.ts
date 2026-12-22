@@ -394,6 +394,28 @@ export function endedTurns(view: ThreadView): Map<string, string> {
   return ended;
 }
 
+/**
+ * Answers already sent for the agent's questions, keyed by question id.
+ *
+ * A question pauses its turn, so the first user message after it is the answer
+ * the server records against that question — the same message that keeps the
+ * card settled when the conversation is reopened.
+ */
+export function questionAnswers(messages: readonly StoredAgentMessage[]): Map<string, string> {
+  const answers = new Map<string, string>();
+  let waiting: string[] = [];
+  for (const message of messages) {
+    if (message.type === "question") {
+      const questionId = message.question?.question_id;
+      if (questionId) waiting.push(questionId);
+    } else if (message.type === "user" && waiting.length > 0) {
+      for (const questionId of waiting) answers.set(questionId, message.content);
+      waiting = [];
+    }
+  }
+  return answers;
+}
+
 /* ---------- Transcript ---------- */
 
 export interface TranscriptOptions {

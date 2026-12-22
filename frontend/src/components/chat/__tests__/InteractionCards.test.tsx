@@ -17,6 +17,32 @@ describe("interaction cards", () => {
     fireEvent.click(screen.getByRole("button", { name: "B" }));
     expect(onAnswer).toHaveBeenCalledWith("B");
   });
+  it("settles the card once an answer is sent so it cannot be sent twice", () => {
+    const onAnswer = vi.fn();
+    render(<QuestionCard questionId="q" prompt="Choose a period" options={["Day", "Week"]} onAnswer={onAnswer} />);
+    fireEvent.click(screen.getByRole("button", { name: "Week" }));
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Day" })).toBeNull();
+    expect(screen.queryByRole("textbox", { name: "Type an answer" })).toBeNull();
+    expect(screen.getByText("Answered")).toBeTruthy();
+    expect(screen.getByText("Week")).toBeTruthy();
+  });
+  it("keeps a reopened card settled on the answer the thread already holds", () => {
+    const onAnswer = vi.fn();
+    render(<QuestionCard questionId="q" prompt="Choose a period" options={["Day", "Week"]} answeredWith="Week" onAnswer={onAnswer} />);
+    expect(screen.queryByRole("button", { name: "Day" })).toBeNull();
+    expect(screen.getByText("Week")).toBeTruthy();
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+  it("sends a typed answer and blocks an empty one", () => {
+    const onAnswer = vi.fn();
+    render(<QuestionCard questionId="q" prompt="Choose" options={["A", "B"]} onAnswer={onAnswer} />);
+    const send = screen.getByRole("button", { name: "Send message" }) as HTMLButtonElement;
+    expect(send.disabled).toBe(true);
+    fireEvent.change(screen.getByRole("textbox", { name: "Type an answer" }), { target: { value: "  Both  " } });
+    fireEvent.click(send);
+    expect(onAnswer).toHaveBeenCalledWith("Both");
+  });
   it("renders image artifact references", () => {
     render(<ImageResult images={[{ path: "/tmp/chart.png", alt: "Chart" }]} />);
     expect(screen.getByAltText("Chart")).toBeTruthy();

@@ -25,6 +25,7 @@ import {
   endedTurns,
   historyReply,
   mergeThreadPage,
+  questionAnswers,
   removeQueuedInput,
   reuseRows,
   withPendingInputs,
@@ -1606,6 +1607,8 @@ export function Agent() {
   }, [messages, deskRuns, t]);
 
   const groups = useMemo(() => groupMessages(messages), [messages]);
+  // An answer already sent keeps its question card settled after a reload.
+  const answersByQuestion = useMemo(() => questionAnswers(messages), [messages]);
   const hasCompletedTurn = useMemo(() => {
     let latestUserIndex = -1;
     for (let index = messages.length - 1; index >= 0; index -= 1) {
@@ -1831,7 +1834,7 @@ export function Agent() {
               ? deskRuns[g.msg.deskRunId] ?? g.msg.deskStatus
               : g.msg.deskStatus;
             if (g.msg.type === "plan" && g.msg.plan) return <div key={row.key} data-msg-idx={g.msgIdx}><PlanCard steps={g.msg.plan.steps} /></div>;
-            if (g.msg.type === "question" && g.msg.question) return <div key={row.key} data-msg-idx={g.msgIdx}><QuestionCard questionId={g.msg.question.question_id} prompt={g.msg.question.prompt} options={g.msg.question.options} allowFreeText={g.msg.question.allow_free_text} onAnswer={submitComposerPrompt} /></div>;
+            if (g.msg.type === "question" && g.msg.question) return <div key={row.key} data-msg-idx={g.msgIdx}><QuestionCard questionId={g.msg.question.question_id} prompt={g.msg.question.prompt} options={g.msg.question.options} allowFreeText={g.msg.question.allow_free_text} answeredWith={answersByQuestion.get(g.msg.question.question_id)} onAnswer={submitComposerPrompt} /></div>;
             if (g.msg.type === "image" && g.msg.images) return <div key={row.key} data-msg-idx={g.msgIdx}><ImageResult images={g.msg.images} /></div>;
             if (g.msg.type === "swarm_status" && deskStatus) {
               return (

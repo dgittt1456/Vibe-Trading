@@ -2129,6 +2129,8 @@
     "placeholder": "例: 000001.SZ で単純な移動平均戦略を2024年について検証する",
     "send": "送信",
     "answerPlaceholder": "回答を入力",
+    "questionWaiting": "エージェントが回答を待っています",
+    "questionAnswered": "回答済み",
     "toolResultImageAlt": "ツールの結果",
     "messageInputLabel": "エージェントへのメッセージ",
     "inputHint": "Enter で送信 · Shift+Enter で改行",
